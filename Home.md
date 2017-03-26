@@ -9,10 +9,29 @@ A data storage API for storing all Droit decision logic. It can:
 
 # Description
 
+Objects are identified by an `ObjectID`, and commits by a `CommitID`. The internal form of each is defined by the implementation, and both can have external String representations.
+
+    public interface ObjectID {
+    
+        public String toString();
+    }
+    
+    public interface CommitID extends ObjectID {
+    
+        String getIdString();
+    }
+
 Data are stored in atomic units represented by a `DescribedObject`:
 
     public interface DescribedObject {
     
+        /**
+         * The ID of this DescribedObject.
+         * 
+         * @return the ID
+         */
+        ObjectID getID();
+
         /**
          * The stored data.
          * @return the object
@@ -32,14 +51,5 @@ Data are stored in atomic units represented by a `DescribedObject`:
         CommitID getVersion();
     }
 
-Objects are identified by an `ObjectID`, and commits by a `CommitID`. The internal form of each is defined by an implementation, and both can have external String representations.
+The store itself is represented by a DataStore interface.
 
-    public interface ObjectID {
-    
-        public String toString();
-    }
-    
-    public interface CommitID extends ObjectID {
-    
-        String getIdString();
-    }
