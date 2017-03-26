@@ -56,10 +56,10 @@ The store itself is represented by a DataStore:
     public interface DataStore {
     
         /**
-         * Open the datastore. It must have been created with all the information necessary for this.
+         * Open the datastore for a given User. It must have been created with all the information necessary for this.
          * @throws DataStoreException the data store exception
          */
-        void open() throws DataStoreException;
+        void open(UserID user) throws DataStoreException;
     
         /**
          * Create a described object with empty data and return it.
@@ -136,6 +136,14 @@ The store itself is represented by a DataStore:
          * @throws DataStoreException the data store exception
          */
         void delete(ObjectID id) throws DataStoreException;
+    
+    }
+
+Users of the `DataStore` are identified by a UserID
+
+    public interface UserID {
+    
+        public String toString();
     
     }
 
