@@ -9,7 +9,7 @@ A data storage API for storing all Droit decision logic. It can:
 
 # Description
 
-Objects are identified by an `ObjectID`, and commits by a `CommitID`. The internal form of each is defined by the implementation, and both can have external String representations.
+Atomic data units are identified by an `ObjectID`, and commits by a `CommitID`. The internal form of each is defined by the implementation, and both can have external String representations.
 
     public interface ObjectID {
     
