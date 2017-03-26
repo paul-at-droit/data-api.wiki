@@ -32,3 +32,14 @@ Data are stored in atomic units represented by a `DescribedObject`:
         CommitID getVersion();
     }
 
+Objects are identified by an `ObjectID`, and commits by a `CommitID`. The internal form of each is defined by an implementation, and both can have external String representations.
+
+    public interface ObjectID {
+    
+        public String toString();
+    }
+    
+    public interface CommitID extends ObjectID {
+    
+        String getIdString();
+    }
