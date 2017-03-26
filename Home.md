@@ -8,3 +8,31 @@ A data storage API for storing all Droit decision logic. It can:
 - Allow tagging of specific commits by human-readable tags
 
 # Description
+
+Data are stored in atomic units represented by a `DescribedObject`:
+`
+public interface DescribedObject {
+
+    /**
+     * The stored data.
+     *
+     * @return the object
+     */
+    public Object getData();
+
+    /**
+     * The metadata associated with the data.
+     *
+     * @return the object
+     */
+    public Object getMetaData();
+
+    /**
+     * The version ID of the data.
+     *
+     * @return the version
+     */
+    CommitID getVersion();
+}
+`
+
